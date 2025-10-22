@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+*.env
+
+# Uploads & Results (Don't track test data)
+uploads/
+static/results/
+
+# OS junk
+.DS_Store
+Thumbs.db

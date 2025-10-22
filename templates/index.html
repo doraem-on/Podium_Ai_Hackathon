@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PodiumAI - F1 Visual Scrutineer</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Podium<span>AI</span></h1>
+        <p>Your Ultimate F1 Visual Intelligence System</p>
+    </header>
+
+    <main>
+        <div class="tab-container">
+            <button class="tab-button active" data-mode="damage" id="tab-damage">
+                <span class="icon">🏁</span> Scrutineering
+            </button>
+            <button class="tab-button" data-mode="competitor" id="tab-competitor">
+                <span class="icon">🕵️</span> Competitor S.C.A.N.
+            </button>
+        </div>
+
+        <div class="card analysis-card">
+            <h2 id="form-title">Upload for Scrutineering</h2>
+            <form id="upload-form">
+                <input type="hidden" id="analysis_mode" name="analysis_mode" value="damage">
+                
+                <div class="form-group">
+                    <label for="baselineImage" id="baseline-label">1. Baseline Image (Golden Standard)</label>
+                    <input type="file" id="baselineImage" name="baselineImage" accept="image/*" required>
+                </div>
+                <div class="form-group">
+                    <label for="currentImage" id="current-label">2. Current Image (Post-Race Scan)</label>
+                    <input type="file" id="currentImage" name="currentImage" accept="image/*" required>
+                </div>
+                <button type="submit" id="compare-button">
+                    <span class="button-icon">🚀</span> Analyze
+                </button>
+            </form>
+        </div>
+
+        <div id="loading" class="card loading-card" style="display: none;">
+            <div class="spinner"></div>
+            <p id="loading-message">Initializing AI & CV Engines...</p>
+        </div>
+
+        <div id="error" class="card error-card" style="display: none;">
+            <p class="error-text"></p>
+        </div>
+
+        <div id="results-container" class="card results-card" style="display: none;">
+            <h2>Analysis Complete <span class="icon">✅</span></h2>
+            <div class="results-grid">
+                <div class="results-panel">
+                    <h3>Summary</h3>
+                    <div id="results-summary"></div>
+                </div>
+                <div class="results-panel">
+                    <h3>Visual Output</h3>
+                    <div id="results-image"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2024 PodiumAI. All rights reserved.</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

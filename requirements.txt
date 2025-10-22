@@ -1,0 +1,9 @@
+Flask
+opencv-python-headless
+scikit-image
+numpy
+imutils
+python-dotenv
+google-generativeai
+openai
+groq
